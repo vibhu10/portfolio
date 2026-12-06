@@ -3,3 +3,12 @@
 @media(max-width:1000px){.ai-skill-sections,.ai-showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-skill-card header{min-height:72px}}
 @media(max-width:640px){.ai-skill-sections,.ai-showcase-grid,.ai-career .pv-timeline{grid-template-columns:1fr}.premium-site .ai-skills{padding-top:45px;padding-bottom:45px}.premium-site .ai-skill-card{padding:18px}.ai-skill-card header{min-height:0}.ai-roadmap{padding:18px}.ai-roadmap-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.ai-skill-card,.ai-showcase-card,.ai-showcase-card img{transition:none!important;transform:none!important}}
+
+.ai-showcase-card>a:first-child{position:relative}
+.ai-gallery-count{position:absolute;right:12px;bottom:12px;padding:6px 11px;border-radius:20px;background:#0c1326de;color:#fff;border:1px solid #7773ae;font-size:11px;font-weight:650;backdrop-filter:blur(8px)}
+.smart-gallery.smart-preview .smart-shot{height:clamp(230px,42vw,550px)}
+.smart-gallery.smart-preview .smart-shot img{border:0!important;border-radius:8px!important;max-height:100%!important;box-shadow:none!important}
+.smart-preview-thumbs{display:flex;align-items:center;gap:9px;width:100%;overflow-x:auto;padding:4px 2px 7px}
+.smart-preview-thumbs button{flex:0 0 94px;height:64px;padding:3px;border-radius:8px;border:1px solid #536079;background:#131e32;cursor:pointer}
+.smart-preview-thumbs button[aria-pressed=true]{border:2px solid #b78aff;box-shadow:0 0 12px #a77aff44}
+.smart-preview-thumbs img{width:100%;height:100%;object-fit:contain;border-radius:4px}
