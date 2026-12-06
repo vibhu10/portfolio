@@ -8,6 +8,9 @@ import './latest-upgrades.css';
 import './image-fixes.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://vibhu10.github.io/portfolio/'),
+  openGraph:{title:'Kumar Vibhu — Full-Stack Developer',description:'Explore production-ready products, technical experience, and client services.',url:'https://vibhu10.github.io/portfolio/',type:'website',images:[{url:'https://vibhu10.github.io/portfolio/profile-320.jpg'}]},
+  twitter:{card:'summary',title:'Kumar Vibhu — Full-Stack Developer'},
   title: 'Kumar Vibhu — Full-Stack Developer',
   description: 'Kumar Vibhu is a Full-Stack Developer building production-ready web applications, data platforms, APIs, automation and scalable user experiences.',
   keywords: ['Kumar Vibhu','Full-Stack Developer','React Developer','Next.js Developer','Node.js Developer','MERN Developer'],
