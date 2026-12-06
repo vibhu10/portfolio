@@ -32,7 +32,25 @@ test('V5 private workspace navigation and command palette work with an isolated 
  const owner='00000000-0000-4000-8000-000000000005',email='kumar.vibhu.id@gmail.com';
  await page.addInitScript(({owner,email})=>{const expires=Math.floor(Date.now()/1000)+3600;const enc=(v:unknown)=>btoa(JSON.stringify(v)).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');const access=enc({alg:'HS256',typ:'JWT'})+'.'+enc({sub:owner,email,role:'authenticated',exp:expires})+'.fixture-signature';localStorage.setItem('vibhu-portfolio-auth',JSON.stringify({access_token:access,refresh_token:'fixture-refresh',token_type:'bearer',expires_at:expires,expires_in:3600,user:{id:owner,email,aud:'authenticated',role:'authenticated',app_metadata:{},user_metadata:{full_name:'Fixture owner'},created_at:'2020-01-01T00:00:00Z'}}))},{owner,email});
  await page.route('https://example.supabase.co/rest/v1/profiles**',r=>r.fulfill({status:200,headers:{'access-control-allow-origin':'*','content-type':'application/json'},body:JSON.stringify({full_name:'Fixture owner',email,role:'owner',status:'active',permissions:{}})}));
- await page.setViewportSize({width:1440,height:900});await page.goto(base+'/admin/');await expect(page.locator('.v5-admin')).toBeVisible();await expect(page.locator('.admin-top h1')).toHaveText('Overview');await expect(page.locator('.v5-sidebar').getByText('Business',{exact:true})).toBeVisible();
+ await page.setViewportSize({width:1440,height:900});await page.goto(base+'/admin/');await expect(page.locator('.v5-admin')).toBeVisible();await expect(page.locator('.admin-top h1')).toHaveText('Overview');await expect(page.locator('.v6-overview')).toBeVisible();await expect(page.locator('.v5-sidebar').getByText('Business',{exact:true})).toBeVisible();
  await page.keyboard.press('Control+k');const search=page.getByRole('dialog',{name:'Workspace search'});await expect(search).toBeVisible();await search.getByRole('textbox',{name:'Search workspace'}).fill('Technology');await search.getByRole('textbox',{name:'Search workspace'}).press('Enter');await expect(page.locator('.admin-top h1')).toHaveText('Technology stack');await expect(search).not.toBeVisible();
- await page.setViewportSize({width:390,height:844});await expect(page.locator('.v5-sidebar')).not.toBeVisible();await page.getByRole('button',{name:'Workspace',exact:false}).click();await expect(page.locator('.v5-sidebar')).toBeVisible();await page.locator('.v5-sidebar').getByRole('button',{name:'Projects',exact:false}).click();await expect(page.locator('.admin-top h1')).toHaveText('Projects');await expect(page.locator('.v5-sidebar')).not.toBeVisible();
+ await page.setViewportSize({width:390,height:844});await expect(page.locator('.v5-sidebar')).not.toBeVisible();await page.getByRole('button',{name:'Workspace',exact:false}).click();await expect(page.locator('.v5-sidebar')).toBeVisible();await page.locator('.v5-sidebar').getByRole('button',{name:'Projects',exact:false}).click();await expect(page.locator('.admin-top h1')).toHaveText('Projects');await expect(page.locator('.v5-sidebar')).not.toBeVisible();await expect(page.locator('.v6-project-cms')).toBeVisible();await page.getByRole('button',{name:'Workspace',exact:false}).click();await page.locator('.v5-sidebar').getByRole('button',{name:'Business studio'}).click();await expect(page.locator('.v6-kanban .v6-lane')).toHaveCount(6);
+});
+
+test('V6 grouped skills, career details and persistent light mode',async({page},testInfo)=>{
+ for(const width of [390,768,1440]){
+  await page.setViewportSize({width,height:900});await page.goto(base+'/');
+  await expect(page.locator('.v6-skill-group').filter({hasText:'Frontend'})).toBeVisible();
+  await expect(page.locator('.v6-career-detail').first()).toBeVisible();
+  await page.locator('.v6-career-detail summary').first().click();
+  await expect(page.locator('.v6-career-detail').first()).toHaveAttribute('open','');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  await page.screenshot({path:testInfo.outputPath('home-dark-'+width+'.png'),fullPage:true,animations:'disabled'});
+  await page.getByRole('button',{name:'Toggle light mode'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-appearance','light');
+  await page.reload();await expect(page.locator('html')).toHaveAttribute('data-appearance','light');
+  await expect(page.locator('.v6-public')).toHaveCSS('background-color','rgb(245, 246, 248)');
+  await page.screenshot({path:testInfo.outputPath('home-light-'+width+'.png'),fullPage:true,animations:'disabled'});
+  await page.getByRole('button',{name:'Toggle light mode'}).click();
+ }
 });
