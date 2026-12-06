@@ -1,0 +1,1 @@
+import type {MetadataRoute} from 'next';export const dynamic='force-static';export default function robots():MetadataRoute.Robots{return {rules:{userAgent:'*',allow:'/portfolio/',disallow:['/portfolio/admin/','/portfolio/client/','/portfolio/forgot-password/','/portfolio/access-request/']},sitemap:'https://vibhu10.github.io/portfolio/sitemap.xml'}}
