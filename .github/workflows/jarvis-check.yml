@@ -1,7 +1,7 @@
 name: JARVIS validation
 on:
   push:
-    branches: [jarvis-2-upgrade, smart-portfolio-v3, portfolio-v4, portfolio-v5-design, portfolio-v6-ux]
+    branches: [jarvis-2-upgrade, smart-portfolio-v3, portfolio-v4, portfolio-v5-design, portfolio-v6-ux, portfolio-v7-premium]
   pull_request:
     branches: [main]
 concurrency:
