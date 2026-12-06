@@ -6,6 +6,7 @@ import './admin/admin.css';
 import './final-fixes.css';
 import './latest-upgrades.css';
 import './image-fixes.css';
+import './design-v5.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://vibhu10.github.io/portfolio/'),
