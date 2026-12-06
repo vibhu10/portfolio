@@ -4,6 +4,9 @@ on:
     branches: [jarvis-2-upgrade, smart-portfolio-v3, portfolio-v4]
   pull_request:
     branches: [main]
+concurrency:
+  group: validate-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
