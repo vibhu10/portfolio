@@ -8,7 +8,7 @@ let calls:{url:string;method:string;body:any}[]=[];
 let notes='private test note',limit=true,conflict=false,providerFailure=false;
 const response=(v:any,status=200)=>new Response(JSON.stringify(v),{status,headers:{'Content-Type':'application/json'}});
 function mock(){
- calls=[];notes='private test note';limit=true;conflict=false;providerFailure=false;
+ Deno.env.delete('GEMINI_API_KEY');Deno.env.delete('GOOGLE_API_KEY');calls=[];notes='private test note';limit=true;conflict=false;providerFailure=false;
  globalThis.fetch=(async(input:any,init?:RequestInit)=>{
   const url=String(input),method=init?.method||'GET';let body:any=null;try{body=JSON.parse(String(init?.body||'null'))}catch{}
   calls.push({url,method,body});
@@ -18,6 +18,13 @@ function mock(){
   if(url.includes('/site_content'))return response([{display_name:'Portfolio test'}]);
   if(url.includes('/projects'))return response([{name:'Published project'}]);
   if(url.includes('/skills')||url.includes('/experiences'))return response([]);
+  if(url.includes('generativelanguage.googleapis.com')){
+   assertEquals(new Headers(init?.headers).get('x-goog-api-key'),'gemini-test');
+   if(providerFailure)return response({},429);
+   const packet={candidates:[{content:{parts:[{text:'Hidden reasoning',thought:true},{text:'Gemini answer'}]},finishReason:'STOP'}]};
+   if(url.includes('streamGenerateContent'))return new Response('data: '+JSON.stringify(packet)+'\n\n',{headers:{'Content-Type':'text/event-stream'}});
+   return response(packet);
+  }
   if(url.includes('/v1/responses')){if(providerFailure)return response({},500);if(body.stream)return new Response('data: {"type":"response.output_text.delta","delta":"Hello"}\n\ndata: {"type":"response.completed"}\n\n',{headers:{'Content-Type':'text/event-stream'}});return response({output_text:'Test answer'})}
   if(url.includes('oauth2.googleapis.com/token'))return response({access_token:'fake-access'});
   if(url.includes('/gmail/v1/users/me/drafts'))return response({id:'draft-test'});
@@ -76,3 +83,15 @@ test('calendar rejects unconfirmed events and conflicts',async()=>{
  conflict=false;assertEquals((await run({...event,confirm:true},'owner')).status,200);
 });
 test('Realtime is disabled by default until explicitly configured',async()=>{assertEquals((await run({mode:'realtime',sdp:'v=0'},'owner')).status,503)});
+
+test('Gemini key selects Gemini; public data and conversation roles are isolated',async()=>{
+ Deno.env.set('GEMINI_API_KEY','gemini-test');
+ try{
+ const r=await run({mode:'visitor',message:'Hello',history:[{role:'assistant',content:'Welcome'},{role:'user',content:'Earlier question'}]});
+ assertEquals(r.status,200);assertEquals(await r.json(),{answer:'Gemini answer',provider:'gemini'});
+ const p=calls.find(c=>c.url.includes('generativelanguage.googleapis.com'))!;
+ assert(!JSON.stringify(p.body).includes('private test note'));assertEquals(p.body.contents.map((m:any)=>m.role),['user','model','user']);assert(!calls.some(c=>c.url.includes('/v1/responses')));
+ const streamed=await run({message:'Hello',stream:true});const value=await streamed.text();assert(value.includes('Gemini answer'));assert(value.includes('response.completed'));assert(!value.includes('Hidden reasoning'));
+ providerFailure=true;assertEquals((await run({message:'Hello'})).status,502);
+ }finally{Deno.env.delete('GEMINI_API_KEY')}
+});
