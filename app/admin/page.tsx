@@ -9,6 +9,8 @@ import SmartAnalytics from './SmartAnalytics';
 import BusinessStudio from './BusinessStudio';
 import PersonalOS from './PersonalOS';
 import SecurityTools from './SecurityTools';
+import OperationsTools from './OperationsTools';
+import PublishingTools from './PublishingTools';
 import ThemeSettingsInline from './ThemeSettingsInline';
 import ContentPanel from './ContentPanel';
 import ProjectPanel from './ProjectPanel';
@@ -55,8 +57,8 @@ export default function Admin(){
   const baseMenu=[['dashboard','◈ Dashboard'],['content','✎ Home Content'],['projects','▣ Projects'],['experience','▤ Experience'],['skills','✦ Skills'],['analytics','⌁ Analytics'],['messages','✉ Messages'],['settings','⚙ Settings']];
   const standardMenu=canManageTeam?[...baseMenu.slice(0,7),['team','♟ Team & Access'],...baseMenu.slice(7)]:baseMenu;
   const initials=(currentUser?.full_name||session?.user?.email||'U').split(/\s+/).filter(Boolean).slice(0,2).map((x:string)=>x[0]?.toUpperCase()).join('');
-  const menu=isSuperAdmin?[...standardMenu.slice(0,-1),['jarvis','✦ JARVIS 2.0'],['business','▣ Business Studio'],['os','◈ VIBHU OS'],['security','♢ Security'],...standardMenu.slice(-1)]:standardMenu;
-  const effectiveTab=(tab==='team'&&!canManageTeam||(['jarvis','business','os','security'].includes(tab))&&!isSuperAdmin)?'dashboard':tab;
+  const menu=isSuperAdmin?[...standardMenu.slice(0,-1),['jarvis','✦ JARVIS 2.0'],['business','▣ Business Studio'],['os','◈ VIBHU OS'],['security','♢ Security'],['operations','◉ Operations'],['publishing','✎ Publications'],...standardMenu.slice(-1)]:standardMenu;
+  const effectiveTab=(tab==='team'&&!canManageTeam||(['jarvis','business','os','security','operations','publishing'].includes(tab))&&!isSuperAdmin)?'dashboard':tab;
   const roleLabel=isSuperAdmin?'Super Admin':(currentUser?.role||'user').replace('_',' ');
   return <main className="admin-app"><aside><a href={`${BASE}/`} className="admin-brand">VIBHU<span>ADMIN</span></a>{menu.map(([k,l])=><button key={k} onClick={()=>setTab(k)} className={effectiveTab===k?'active':''}><span>{l}</span>{k==='messages'&&unread>0&&<b className="nav-badge">{unread}</b>}</button>)}<div className="side-bottom"><button onClick={logout}>↪ Sign out</button></div></aside><section className="admin-main"><header className="admin-top"><div><span className="admin-mark">PORTFOLIO CONTROL CENTER</span><h1>{effectiveTab==='team'?'Team & Access':effectiveTab==='content'?'Home Content':effectiveTab[0].toUpperCase()+effectiveTab.slice(1)}</h1></div><div className="admin-top-right"><div className="signed-user">{currentUser?.avatar_url?<img src={currentUser.avatar_url} alt={currentUser.full_name}/>:<span className="signed-user-avatar">{initials}</span>}<div><strong>{currentUser?.full_name||session?.user?.user_metadata?.full_name||session?.user?.email}</strong><small>{roleLabel}</small></div></div><div className="admin-actions"><button onClick={()=>{loadAll();loadUnread();loadCurrentUser()}}>Refresh</button><a href={`${BASE}/`} target="_blank">View live site ↗</a></div></div></header>{error&&<div className="error global-error">{error}</div>}{notice&&<div className="notice global-error">{notice}</div>}
   {effectiveTab==='jarvis'&&isSuperAdmin&&<JarvisPanel key={session.user.id} session={session} resumeUrl={`${BASE}/resume/`}/>}
@@ -69,6 +71,8 @@ export default function Admin(){
   {effectiveTab==='business'&&isSuperAdmin&&<BusinessStudio key={session.user.id}/>}
   {effectiveTab==='os'&&isSuperAdmin&&<PersonalOS key={session.user.id} userId={session.user.id}/>}
   {effectiveTab==='security'&&isSuperAdmin&&<SecurityTools/>}
+  {effectiveTab==='operations'&&isSuperAdmin&&<OperationsTools/>}
+  {effectiveTab==='publishing'&&isSuperAdmin&&<PublishingTools/>}
   {effectiveTab==='messages'&&<MessagesPanel onUnreadChange={setUnread}/>} 
   {effectiveTab==='team'&&canManageTeam&&<TeamPanel session={session}/>} 
   {effectiveTab==='settings'&&<div className="settings-grid"><div className="admin-panel asset-card"><div><span className="admin-mark">PROFILE PHOTO</span><h2>Profile image</h2><p>Update the live portfolio profile image.</p></div><img className="asset-preview profile-preview" src={profileUrl} alt="Current profile"/><label className="upload-btn big">Change profile photo<input type="file" accept="image/*" onChange={e=>uploadSiteAsset('profile',e.target.files?.[0]||null)}/></label></div><div className="admin-panel asset-card"><div><span className="admin-mark">RESUME</span><h2>Resume PDF</h2><p>Replace the live portfolio resume.</p></div><a href={resumeUrl} target="_blank" className="asset-link">Open current resume ↗</a><label className="upload-btn big">Replace resume PDF<input type="file" accept="application/pdf" onChange={e=>uploadSiteAsset('resume',e.target.files?.[0]||null)}/></label></div></div>}
