@@ -1,0 +1,482 @@
+{
+  "html5": {
+    "key": "html5",
+    "brand": "html-5",
+    "mono": "html5"
+  },
+  "html": {
+    "key": "html5",
+    "brand": "html-5",
+    "mono": "html5"
+  },
+  "css3": {
+    "key": "css3",
+    "brand": "css-3",
+    "mono": "css"
+  },
+  "css": {
+    "key": "css3",
+    "brand": "css-3",
+    "mono": "css"
+  },
+  "javascript": {
+    "key": "javascript",
+    "brand": "javascript",
+    "mono": "javascript"
+  },
+  "js": {
+    "key": "javascript",
+    "brand": "javascript",
+    "mono": "javascript"
+  },
+  "typescript": {
+    "key": "typescript",
+    "brand": "typescript-icon",
+    "mono": "typescript"
+  },
+  "ts": {
+    "key": "typescript",
+    "brand": "typescript-icon",
+    "mono": "typescript"
+  },
+  "react": {
+    "key": "react",
+    "brand": "react",
+    "mono": "react"
+  },
+  "reactjs": {
+    "key": "react",
+    "brand": "react",
+    "mono": "react"
+  },
+  "react18": {
+    "key": "react",
+    "brand": "react",
+    "mono": "react"
+  },
+  "react19": {
+    "key": "react",
+    "brand": "react",
+    "mono": "react"
+  },
+  "nextjs": {
+    "key": "nextjs",
+    "brand": "nextjs-icon",
+    "mono": "nextdotjs"
+  },
+  "nextjs14": {
+    "key": "nextjs",
+    "brand": "nextjs-icon",
+    "mono": "nextdotjs"
+  },
+  "nextjs15": {
+    "key": "nextjs",
+    "brand": "nextjs-icon",
+    "mono": "nextdotjs"
+  },
+  "nextjs16": {
+    "key": "nextjs",
+    "brand": "nextjs-icon",
+    "mono": "nextdotjs"
+  },
+  "nodejs": {
+    "key": "nodejs",
+    "brand": "nodejs-icon",
+    "mono": "nodedotjs"
+  },
+  "node": {
+    "key": "nodejs",
+    "brand": "nodejs-icon",
+    "mono": "nodedotjs"
+  },
+  "expressjs": {
+    "key": "expressjs",
+    "brand": "express",
+    "mono": "express"
+  },
+  "express": {
+    "key": "expressjs",
+    "brand": "express",
+    "mono": "express"
+  },
+  "python": {
+    "key": "python",
+    "brand": "python",
+    "mono": "python"
+  },
+  "fastapi": {
+    "key": "fastapi",
+    "brand": "fastapi-icon",
+    "mono": "fastapi"
+  },
+  "mongodb": {
+    "key": "mongodb",
+    "brand": "mongodb-icon",
+    "mono": "mongodb"
+  },
+  "postgresql": {
+    "key": "postgresql",
+    "brand": "postgresql",
+    "mono": "postgresql"
+  },
+  "postgres": {
+    "key": "postgresql",
+    "brand": "postgresql",
+    "mono": "postgresql"
+  },
+  "supabase": {
+    "key": "supabase",
+    "brand": "supabase-icon",
+    "mono": "supabase"
+  },
+  "docker": {
+    "key": "docker",
+    "brand": "docker-icon",
+    "mono": "docker"
+  },
+  "dockercompose": {
+    "key": "docker",
+    "brand": "docker-icon",
+    "mono": "docker"
+  },
+  "playwright": {
+    "key": "playwright",
+    "brand": "playwright",
+    "mono": "playwright"
+  },
+  "n8n": {
+    "key": "n8n",
+    "brand": "n8n",
+    "mono": "n8n"
+  },
+  "tailwindcss": {
+    "key": "tailwindcss",
+    "brand": "tailwindcss-icon",
+    "mono": "tailwindcss"
+  },
+  "chakraui": {
+    "key": "chakraui",
+    "brand": "chakra-icon",
+    "mono": "chakraui"
+  },
+  "redux": {
+    "key": "redux",
+    "brand": "redux",
+    "mono": "redux"
+  },
+  "mysql": {
+    "key": "mysql",
+    "brand": "mysql-icon",
+    "mono": "mysql"
+  },
+  "stripe": {
+    "key": "stripe",
+    "brand": "stripe",
+    "mono": "stripe"
+  },
+  "digitalocean": {
+    "key": "digitalocean",
+    "brand": "digital-ocean",
+    "mono": "digitalocean"
+  },
+  "nginx": {
+    "key": "nginx",
+    "brand": "nginx",
+    "mono": "nginx"
+  },
+  "github": {
+    "key": "github",
+    "brand": "github-icon",
+    "mono": "github"
+  },
+  "githubactions": {
+    "key": "githubactions",
+    "brand": "github-actions",
+    "mono": "githubactions"
+  },
+  "git": {
+    "key": "git",
+    "brand": "git-icon",
+    "mono": "git"
+  },
+  "firebase": {
+    "key": "firebase",
+    "brand": "firebase",
+    "mono": "firebase"
+  },
+  "flutter": {
+    "key": "flutter",
+    "brand": "flutter",
+    "mono": "flutter"
+  },
+  "expo": {
+    "key": "expo",
+    "brand": "expo-icon",
+    "mono": "expo"
+  },
+  "reactnative": {
+    "key": "reactnative",
+    "brand": "react",
+    "mono": "react"
+  },
+  "pytorch": {
+    "key": "pytorch",
+    "brand": "pytorch-icon",
+    "mono": "pytorch"
+  },
+  "tensorflow": {
+    "key": "tensorflow",
+    "brand": "tensorflow",
+    "mono": "tensorflow"
+  },
+  "huggingface": {
+    "key": "huggingface",
+    "brand": "hugging-face-icon",
+    "mono": "huggingface"
+  },
+  "scikitlearn": {
+    "key": "scikitlearn",
+    "brand": "scikit-learn",
+    "mono": "scikitlearn"
+  },
+  "langchain": {
+    "key": "langchain",
+    "brand": "langchain-icon",
+    "mono": "langchain"
+  },
+  "langgraph": {
+    "key": "langgraph",
+    "brand": "langgraph",
+    "mono": "langgraph"
+  },
+  "ollama": {
+    "key": "ollama",
+    "brand": "ollama",
+    "mono": "ollama"
+  },
+  "openaiapi": {
+    "key": "openaiapi",
+    "brand": "openai-icon",
+    "mono": "openai"
+  },
+  "openai": {
+    "key": "openaiapi",
+    "brand": "openai-icon",
+    "mono": "openai"
+  },
+  "whisper": {
+    "key": "openaiapi",
+    "brand": "openai-icon",
+    "mono": "openai"
+  },
+  "geminiapi": {
+    "key": "geminiapi",
+    "brand": "google-gemini",
+    "mono": "googlegemini"
+  },
+  "gemini": {
+    "key": "geminiapi",
+    "brand": "google-gemini",
+    "mono": "googlegemini"
+  },
+  "googlegemini": {
+    "key": "geminiapi",
+    "brand": "google-gemini",
+    "mono": "googlegemini"
+  },
+  "claude": {
+    "key": "claude",
+    "brand": "claude-icon",
+    "mono": "claude"
+  },
+  "anthropic": {
+    "key": "claude",
+    "brand": "claude-icon",
+    "mono": "claude"
+  },
+  "aws": {
+    "key": "aws",
+    "brand": "aws",
+    "mono": "amazonwebservices"
+  },
+  "amazonwebservices": {
+    "key": "aws",
+    "brand": "aws",
+    "mono": "amazonwebservices"
+  },
+  "vercel": {
+    "key": "vercel",
+    "brand": "vercel-icon",
+    "mono": "vercel"
+  },
+  "kubernetes": {
+    "key": "kubernetes",
+    "brand": "kubernetes",
+    "mono": "kubernetes"
+  },
+  "redis": {
+    "key": "redis",
+    "brand": "redis",
+    "mono": "redis"
+  },
+  "graphql": {
+    "key": "graphql",
+    "brand": "graphql",
+    "mono": "graphql"
+  },
+  "vite": {
+    "key": "vite",
+    "brand": "vitejs",
+    "mono": "vite"
+  },
+  "vitejs": {
+    "key": "vite",
+    "brand": "vitejs",
+    "mono": "vite"
+  },
+  "figma": {
+    "key": "figma",
+    "brand": "figma",
+    "mono": "figma"
+  },
+  "postman": {
+    "key": "postman",
+    "brand": "postman-icon",
+    "mono": "postman"
+  },
+  "linux": {
+    "key": "linux",
+    "brand": "linux-tux",
+    "mono": "linux"
+  },
+  "ubuntu": {
+    "key": "ubuntu",
+    "brand": "ubuntu",
+    "mono": "ubuntu"
+  },
+  "selenium": {
+    "key": "selenium",
+    "brand": "selenium",
+    "mono": "selenium"
+  },
+  "pandas": {
+    "key": "pandas",
+    "brand": "pandas-icon",
+    "mono": "pandas"
+  },
+  "numpy": {
+    "key": "numpy",
+    "brand": "numpy",
+    "mono": "numpy"
+  },
+  "nestjs": {
+    "key": "nestjs",
+    "brand": "nestjs",
+    "mono": "nestjs"
+  },
+  "sass": {
+    "key": "sass",
+    "brand": "sass",
+    "mono": "sass"
+  },
+  "bootstrap": {
+    "key": "bootstrap",
+    "brand": "bootstrap",
+    "mono": "bootstrap"
+  },
+  "materialui": {
+    "key": "materialui",
+    "brand": "material-ui",
+    "mono": "mui"
+  },
+  "mui": {
+    "key": "materialui",
+    "brand": "material-ui",
+    "mono": "mui"
+  },
+  "shadcnui": {
+    "key": "shadcnui",
+    "brand": "shadcn-ui",
+    "mono": "shadcnui"
+  },
+  "electron": {
+    "key": "electron",
+    "brand": "electron",
+    "mono": "electron"
+  },
+  "shopify": {
+    "key": "shopify",
+    "brand": "shopify",
+    "mono": "shopify"
+  },
+  "sentry": {
+    "key": "sentry",
+    "brand": "sentry-icon",
+    "mono": "sentry"
+  },
+  "cloudflare": {
+    "key": "cloudflare",
+    "brand": "cloudflare-icon",
+    "mono": "cloudflare"
+  },
+  "deno": {
+    "key": "deno",
+    "brand": "deno",
+    "mono": "deno"
+  },
+  "jwt": {
+    "key": "jwt",
+    "brand": "jwt-icon",
+    "mono": "jsonwebtokens"
+  },
+  "jwtauthentication": {
+    "key": "jwt",
+    "brand": "jwt-icon",
+    "mono": "jsonwebtokens"
+  },
+  "azure": {
+    "key": "azure",
+    "brand": "microsoft-azure",
+    "mono": "microsoftazure"
+  },
+  "googlecloud": {
+    "key": "googlecloud",
+    "brand": "google-cloud",
+    "mono": "googlecloud"
+  },
+  "gcp": {
+    "key": "googlecloud",
+    "brand": "google-cloud",
+    "mono": "googlecloud"
+  },
+  "qdrant": {
+    "key": "qdrant",
+    "brand": "qdrant",
+    "mono": "qdrant"
+  },
+  "pinecone": {
+    "key": "pinecone",
+    "brand": "pinecone-icon",
+    "mono": "pinecone"
+  },
+  "weaviate": {
+    "key": "weaviate",
+    "brand": "weaviate-icon",
+    "mono": "weaviate"
+  },
+  "vllm": {
+    "key": "vllm",
+    "brand": "vllm",
+    "mono": "vllm"
+  },
+  "mcp": {
+    "key": "mcp",
+    "brand": "model-context-protocol",
+    "mono": "modelcontextprotocol"
+  },
+  "modelcontextprotocol": {
+    "key": "mcp",
+    "brand": "model-context-protocol",
+    "mono": "modelcontextprotocol"
+  }
+}

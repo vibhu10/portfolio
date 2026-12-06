@@ -10,6 +10,7 @@ import './image-fixes.css';
 import './design-v5.css';
 import './design-v6.css';
 import './premium-v7.css';
+import './ai-market.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://vibhu10.github.io/portfolio/'),
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   twitter:{card:'summary',title:'Kumar Vibhu — Full-Stack Developer'},
   title: 'Kumar Vibhu — Full-Stack Developer',
   description: 'Kumar Vibhu is a Full-Stack Developer building production-ready web applications, data platforms, APIs, automation and scalable user experiences.',
-  keywords: ['Kumar Vibhu','Full-Stack Developer','React Developer','Next.js Developer','Node.js Developer','MERN Developer'],
+  keywords: ['Kumar Vibhu','Full-Stack Developer','React Developer','Next.js Developer','Node.js Developer','MERN Developer','AI Application Development','AI Automation','LLM Integration','React Native'],
 };
 
 export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}<AppearanceToggle/></body></html>}
