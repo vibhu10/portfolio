@@ -18,5 +18,19 @@ This branch upgrades the public portfolio and owner-only command centre. It is n
 5. Verify visitor form creates one contact_messages row visible in the existing admin inbox. Check published projects/skills/experiences are retrieved; hidden projects are never included. Verify microphone permission, voice output, navigation, mobile keyboard and browser without speech support.
 6. After successful build/acceptance checks, merge the branch. The existing main-branch GitHub Actions workflow deploys the static website. Roll back by reverting frontend changes and redeploying prior function if necessary; do not drop memory data during rollback.
 
-## Not included yet
-OpenAI Realtime streaming speech, live text streaming, Gmail or Google Calendar OAuth and actions, scheduled automation, automatic tool execution or proposals with binding estimates, server-side opportunity storage, or project-level semantic search. The current release drafts but does not send messages, book meetings, or submit applications. Do not connect private accounts until scoped OAuth, approval, audit and revocation controls are implemented.
+## Additional integrations
+
+- Public AI responses stream as text deltas, with offline and interrupted-response states.
+- Owner-only OpenAI Realtime voice: set `JARVIS_REALTIME_ENABLED=true` after configuring API billing and provider spend limits. Optional `OPENAI_REALTIME_MODEL` defaults to gpt-realtime. The command centre uses WebRTC with a five-minute browser timer and four session starts per owner per hour. The timer is not a server-enforced provider spend cap. Public speech remains browser-based.
+- Google integrations: create a Google Cloud OAuth client, enable Gmail and Calendar APIs, and obtain offline consent with scopes `https://www.googleapis.com/auth/gmail.readonly`, `https://www.googleapis.com/auth/gmail.compose`, and `https://www.googleapis.com/auth/calendar.events`. Store `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REFRESH_TOKEN` only in Supabase Edge Function secrets. The existing ChatGPT Gmail/Calendar connections are not reusable website credentials. Revoke consent and remove those secrets to disconnect. Test with your own account and a test calendar before actual meetings.
+- Gmail reads recent inbox snippets and creates reviewed drafts, never sends them. Calendar displays upcoming events and creates an explicitly confirmed event after a conflict preflight (not an atomic reservation). Invitations are sent only if a guest is supplied and explicitly confirmed.
+- Opportunity radar runs twice daily (08:47 and 20:47 IST approximately, subject to GitHub Actions delays). Set the same strong random `JARVIS_SCAN_SECRET` in GitHub Actions and Supabase secrets and enable repository variable `JARVIS_RADAR_ENABLED=true` only after deployment and smoke tests. Optional `JARVIS_SCAN_QUERY` changes the search. Results are private and persisted in the database. No automatic applications or unsolicited emails.
+
+## Additional acceptance tests
+- Verify non-owner calls to all Google, realtime and scan_get modes return 403. Verify scheduled_scan rejects missing or invalid secret.
+- Check Google provider consent, inbox read, draft creation (no sending), calendar conflict rejection and approved event creation. Verify revoked credentials fail safely.
+- Verify WebRTC setup and disconnect clean up microphone tracks; confirm session billing and quota in staging. Verify SSE interruption and fallback.
+- Trigger radar with a valid secret and inspect private results; verify second attempt within the same hour is rejected.
+
+## Remaining limitations
+Provider authorization, deployed database/function smoke tests and browser testing are still required. The existing CMS's broader RLS policies need a separate review; this release adds only restricted JARVIS tables. Public bot protection, action audit and idempotency, stronger server-side Realtime duration enforcement, full semantic project retrieval, and automatic external actions are not implemented. Do not enable unsupervised external writes. Saved manually selected opportunities are device-local; scheduled results are stored server-side. 
