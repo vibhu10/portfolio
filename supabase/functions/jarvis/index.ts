@@ -1,3 +1,4 @@
+import {careerMonths,experienceLabel,sortCareer} from './career.ts';
 import {serve} from 'https://deno.land/std@0.224.0/http/server.ts';
 
 const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization, x-client-info, apikey, content-type'};
@@ -46,7 +47,7 @@ async function knowledge(){
  db('skills?visible=eq.true&select=name,category&order=sort_order&limit=100'),
  db('experiences?visible=eq.true&select=title,company,start_date,end_date,description,skills&order=sort_order&limit=30')
  ]);
- return {site:site?.[0]||{},projects,skills,experiences};
+ return {site:{...(site?.[0]||{}),experience_years:experienceLabel(careerMonths(experiences)),experience_months:careerMonths(experiences)},projects,skills,experiences:sortCareer(experiences)};
 }
 function history(value:unknown){
  return Array.isArray(value)?value.slice(-10).filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.content==='string').map(x=>({role:x.role,content:x.content.slice(0,2000)})):[];
