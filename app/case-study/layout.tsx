@@ -1,0 +1,1 @@
+import type {Metadata} from 'next';export const metadata:Metadata={title:'Project Case Studies · Kumar Vibhu',description:'Explore published product engineering projects, screenshots, technology stacks and verified contributions.'};export default function CaseLayout({children}:{children:React.ReactNode}){return children}
