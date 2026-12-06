@@ -13,6 +13,7 @@ create table public.client_workspaces(
  id uuid primary key default gen_random_uuid(),
  owner_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
  client_id uuid not null references auth.users(id) on delete cascade,
+ client_access boolean not null default true,
  title text not null check(char_length(title) between 1 and 180),
  summary text not null default '' check(char_length(summary)<=8000),
  status text not null default 'planned' check(status in ('planned','active','review','complete','paused')),
@@ -44,11 +45,11 @@ grant select,insert,update,delete on public.os_items,public.client_workspaces,pu
 grant select,insert on public.client_feedback to authenticated,service_role;
 create policy os_owner on public.os_items for all to authenticated using(owner_id=(select auth.uid()) and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com') with check(owner_id=(select auth.uid()) and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com');
 create policy workspace_owner on public.client_workspaces for all to authenticated using(owner_id=(select auth.uid()) and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com') with check(owner_id=(select auth.uid()) and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com');
-create policy workspace_client_read on public.client_workspaces for select to authenticated using(client_id=(select auth.uid()));
+create policy workspace_client_read on public.client_workspaces for select to authenticated using(client_id=(select auth.uid()) and client_access);
 create policy milestone_owner on public.client_milestones for all to authenticated using(exists(select 1 from public.client_workspaces w where w.id=workspace_id and w.owner_id=(select auth.uid()) and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com')) with check(exists(select 1 from public.client_workspaces w where w.id=workspace_id and w.owner_id=(select auth.uid()) and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com'));
-create policy milestone_client_read on public.client_milestones for select to authenticated using(exists(select 1 from public.client_workspaces w where w.id=workspace_id and w.client_id=(select auth.uid())));
-create policy feedback_read on public.client_feedback for select to authenticated using(exists(select 1 from public.client_workspaces w where w.id=workspace_id and (w.client_id=(select auth.uid()) or (w.owner_id=(select auth.uid()) and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com'))));
-create policy feedback_insert on public.client_feedback for insert to authenticated with check(author_id=(select auth.uid()) and exists(select 1 from public.client_workspaces w where w.id=workspace_id and (w.client_id=(select auth.uid()) or (w.owner_id=(select auth.uid()) and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com' and kind='message'))) and (milestone_id is null or exists(select 1 from public.client_milestones m where m.id=milestone_id and m.workspace_id=client_feedback.workspace_id)) and (kind<>'approval' or milestone_id is not null));
+create policy milestone_client_read on public.client_milestones for select to authenticated using(exists(select 1 from public.client_workspaces w where w.id=workspace_id and w.client_id=(select auth.uid()) and w.client_access));
+create policy feedback_read on public.client_feedback for select to authenticated using(exists(select 1 from public.client_workspaces w where w.id=workspace_id and ((w.client_id=(select auth.uid()) and w.client_access) or (w.owner_id=(select auth.uid()) and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com'))));
+create policy feedback_insert on public.client_feedback for insert to authenticated with check(author_id=(select auth.uid()) and exists(select 1 from public.client_workspaces w where w.id=workspace_id and ((w.client_id=(select auth.uid()) and w.client_access) or (w.owner_id=(select auth.uid()) and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com' and kind='message'))) and (milestone_id is null or exists(select 1 from public.client_milestones m where m.id=milestone_id and m.workspace_id=client_feedback.workspace_id)) and (kind<>'approval' or milestone_id is not null));
 create index client_workspaces_client_idx on public.client_workspaces(client_id);
 create index client_milestones_workspace_idx on public.client_milestones(workspace_id);
 create index client_feedback_workspace_idx on public.client_feedback(workspace_id,created_at);
@@ -63,3 +64,28 @@ begin
 end $$;
 revoke all on function public.resolve_portfolio_client(text) from public,anon,authenticated;
 grant execute on function public.resolve_portfolio_client(text) to authenticated;
+
+-- Private client files. Only current workspace participants may read; only the owner may upload/remove.
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values('portfolio-client-files','portfolio-client-files',false,20971520,array['application/pdf','application/zip','application/x-zip-compressed','image/png','image/jpeg','image/webp','text/plain','text/csv','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'])
+on conflict(id) do nothing;
+create policy client_file_read on storage.objects for select to authenticated using(bucket_id='portfolio-client-files' and exists(select 1 from public.client_workspaces w where w.id::text=(storage.foldername(name))[1] and ((w.client_id=(select auth.uid()) and w.client_access) or (w.owner_id=(select auth.uid()) and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com'))));
+create policy client_file_upload on storage.objects for insert to authenticated with check(bucket_id='portfolio-client-files' and exists(select 1 from public.client_workspaces w where w.id::text=(storage.foldername(name))[1] and w.owner_id=(select auth.uid()) and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com'));
+create policy client_file_remove on storage.objects for delete to authenticated using(bucket_id='portfolio-client-files' and exists(select 1 from public.client_workspaces w where w.id::text=(storage.foldername(name))[1] and w.owner_id=(select auth.uid()) and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com'));
+
+-- Only explicitly published copy is public. Private OS drafts never become public by themselves.
+create table public.portfolio_publications (
+ id uuid primary key default gen_random_uuid(), owner_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+ kind text not null check(kind in ('blog','testimonial')),
+ title text not null check(char_length(title) between 1 and 180), body text not null check(char_length(body) between 1 and 20000),
+ attribution text not null default '' check(char_length(attribution)<=180),
+ published boolean not null default false, consent_confirmed boolean not null default false,
+ created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
+ check (kind<>'testimonial' or not published or consent_confirmed)
+);
+alter table public.portfolio_publications enable row level security;
+revoke all on public.portfolio_publications from public,anon,authenticated;
+grant select on public.portfolio_publications to anon,authenticated;
+grant insert,update,delete on public.portfolio_publications to authenticated,service_role;
+create policy publications_public_read on public.portfolio_publications for select to anon,authenticated using(published);
+create policy publications_owner on public.portfolio_publications for all to authenticated using(owner_id=(select auth.uid()) and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com') with check(owner_id=(select auth.uid()) and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com');
