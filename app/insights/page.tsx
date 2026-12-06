@@ -1,0 +1,5 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {supabase} from '../../lib/supabase';
+import '../v4.css';
+export default function Insights(){const [items,setItems]=useState<any[]>([]),[status,setStatus]=useState('Loading published content…');useEffect(()=>{supabase.from('portfolio_publications').select('id,kind,title,body,attribution,updated_at').eq('published',true).order('updated_at',{ascending:false}).then(({data,error})=>{if(error)setStatus('Published content is unavailable.');else{setItems(data||[]);setStatus(data?.length?'Published articles & verified testimonials':'No publications yet.')}})},[]);return <main className="v4-shell"><nav><a href="/portfolio/">← Portfolio</a><a href="/portfolio/#contact">Contact</a></nav><header><span>INSIGHTS & TESTIMONIALS</span><h1>Notes from the work.</h1></header><p role="status">{status}</p>{items.map(i=><article key={i.id} className="v4-card"><small>{i.kind==='blog'?'Technical article':'Client testimonial'} · {new Date(i.updated_at).toLocaleDateString()}</small><h2>{i.title}</h2><p className="v4-pre">{i.body}</p>{i.attribution&&<strong>{i.attribution}</strong>}</article>)}</main>}

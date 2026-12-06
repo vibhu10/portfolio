@@ -1,9 +1,12 @@
 name: JARVIS validation
 on:
   push:
-    branches: [jarvis-2-upgrade, smart-portfolio-v3]
+    branches: [jarvis-2-upgrade, smart-portfolio-v3, portfolio-v4]
   pull_request:
     branches: [main]
+concurrency:
+  group: validate-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -26,7 +29,7 @@ jobs:
 
       - run: deno test --allow-env supabase/functions/jarvis/index_test.ts
 
-      - run: deno test tests/career_test.ts
+      - run: deno test tests/career_test.ts tests/acquisition_test.ts
 
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test tests/smart-portfolio.spec.ts --workers=1

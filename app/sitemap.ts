@@ -1,0 +1,1 @@
+import type {MetadataRoute} from 'next';export const dynamic='force-static';export default function sitemap():MetadataRoute.Sitemap{return ['','resume/','recruiter/','insights/'].map(path=>({url:'https://vibhu10.github.io/portfolio/'+path}))}

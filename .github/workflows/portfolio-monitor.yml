@@ -1,0 +1,21 @@
+name: Public portfolio link monitor
+on:
+  schedule:
+    - cron: '45 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check published routes and allowlisted links
+        env:
+          PORTFOLIO_DB_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          PORTFOLIO_PUBLIC_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: node scripts/portfolio-monitor.mjs
