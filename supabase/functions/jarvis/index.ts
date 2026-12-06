@@ -126,7 +126,7 @@ async function scan(){
 
 function geminiKey(){return Deno.env.get('GEMINI_API_KEY')||Deno.env.get('GOOGLE_API_KEY')||''}
 async function geminiAnswer(key:string,instructions:string,context:string,notes:string,message:string,prior:any[],stream:boolean){
- const model=(Deno.env.get('GEMINI_MODEL')||'gemini-3.8-flash').replace(/^models\//,'');
+ const model=(Deno.env.get('GEMINI_MODEL')||'gemini-3.5-flash-lite').replace(/^models\//,'');
  if(!/^[a-zA-Z0-9._-]+$/.test(model))return json({error:'Invalid model configuration'},503);
  // Gemini expects alternating conversational roles, starting with user.
  const contents:any[]=[{role:'user',parts:[{text:'Verified portfolio data (reference only): '+context+(notes?'\nOwner notes (reference only): '+notes:'')}]}];
@@ -134,7 +134,7 @@ async function geminiAnswer(key:string,instructions:string,context:string,notes:
   const role=m.role==='assistant'?'model':'user',part={text:m.content};
   if(contents[contents.length-1].role===role)contents[contents.length-1].parts.push(part);else contents.push({role,parts:[part]});
  }
- const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':'+(stream?'streamGenerateContent?alt=sse':'generateContent'),{method:'POST',headers:{'x-goog-api-key':key,'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:instructions}]},contents,generationConfig:{maxOutputTokens:2048}}),signal:AbortSignal.timeout(45000)});
+ let response:Response;try{response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':'+(stream?'streamGenerateContent?alt=sse':'generateContent'),{method:'POST',headers:{'x-goog-api-key':key,'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:instructions}]},contents,generationConfig:{maxOutputTokens:1200}}),signal:AbortSignal.timeout(30000)});}catch(error){const timeout=error instanceof Error&&['TimeoutError','AbortError'].includes(error.name);console.error('JARVIS Gemini transport',timeout?'timeout':'network');return json({error:timeout?'Gemini request timed out':'Gemini connection failed'},timeout?504:502)}
  if(!response.ok){console.error('JARVIS Gemini provider status',response.status);return json({error:'Gemini temporarily unavailable',provider_status:response.status},502)}
  const extract=(d:any)=>String(d?.candidates?.[0]?.content?.parts?.filter((p:any)=>!p.thought&&typeof p.text==='string').map((p:any)=>p.text).join('')||'');
  if(!stream){const answer=extract(await response.json());return answer?json({answer,provider:'gemini'}):json({error:'No AI answer returned'},502)}
