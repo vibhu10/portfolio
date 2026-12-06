@@ -10,6 +10,7 @@ import ProjectPanel from './ProjectPanel';
 import ExperiencePanel from './ExperiencePanel';
 import MessagesPanel from './MessagesPanel';
 import SkillPanel from './SkillPanel';
+import JarvisPanel from './JarvisPanel';
 import './admin.css';
 import './modern-dashboard.css';
 import './team/team.css';
@@ -46,11 +47,13 @@ export default function Admin(){
 
   const canManageTeam=isSuperAdmin||!!currentUser&&(currentUser.role==='owner'||currentUser.role==='admin'||!!currentUser.permissions?.manage_users||!!currentUser.permissions?.approve_users||!!currentUser.permissions?.assign_roles);
   const baseMenu=[['dashboard','◈ Dashboard'],['content','✎ Home Content'],['projects','▣ Projects'],['experience','▤ Experience'],['skills','✦ Skills'],['analytics','⌁ Analytics'],['messages','✉ Messages'],['settings','⚙ Settings']];
-  const menu=canManageTeam?[...baseMenu.slice(0,7),['team','♟ Team & Access'],...baseMenu.slice(7)]:baseMenu;
+  const standardMenu=canManageTeam?[...baseMenu.slice(0,7),['team','♟ Team & Access'],...baseMenu.slice(7)]:baseMenu;
   const initials=(currentUser?.full_name||session?.user?.email||'U').split(/\s+/).filter(Boolean).slice(0,2).map((x:string)=>x[0]?.toUpperCase()).join('');
-  const effectiveTab=tab==='team'&&!canManageTeam?'dashboard':tab;
+  const menu=isSuperAdmin?[...standardMenu.slice(0,-1),['jarvis','✦ JARVIS 2.0'],...standardMenu.slice(-1)]:standardMenu;
+  const effectiveTab=(tab==='team'&&!canManageTeam||tab==='jarvis'&&!isSuperAdmin)?'dashboard':tab;
   const roleLabel=isSuperAdmin?'Super Admin':(currentUser?.role||'user').replace('_',' ');
   return <main className="admin-app"><aside><a href={`${BASE}/`} className="admin-brand">VIBHU<span>ADMIN</span></a>{menu.map(([k,l])=><button key={k} onClick={()=>setTab(k)} className={effectiveTab===k?'active':''}><span>{l}</span>{k==='messages'&&unread>0&&<b className="nav-badge">{unread}</b>}</button>)}<div className="side-bottom"><button onClick={logout}>↪ Sign out</button></div></aside><section className="admin-main"><header className="admin-top"><div><span className="admin-mark">PORTFOLIO CONTROL CENTER</span><h1>{effectiveTab==='team'?'Team & Access':effectiveTab==='content'?'Home Content':effectiveTab[0].toUpperCase()+effectiveTab.slice(1)}</h1></div><div className="admin-top-right"><div className="signed-user">{currentUser?.avatar_url?<img src={currentUser.avatar_url} alt={currentUser.full_name}/>:<span className="signed-user-avatar">{initials}</span>}<div><strong>{currentUser?.full_name||session?.user?.user_metadata?.full_name||session?.user?.email}</strong><small>{roleLabel}</small></div></div><div className="admin-actions"><button onClick={()=>{loadAll();loadUnread();loadCurrentUser()}}>Refresh</button><a href={`${BASE}/`} target="_blank">View live site ↗</a></div></div></header>{error&&<div className="error global-error">{error}</div>}{notice&&<div className="notice global-error">{notice}</div>}
+  {effectiveTab==='jarvis'&&isSuperAdmin&&<JarvisPanel key={session.user.id} session={session} resumeUrl={resumeUrl}/>}
   {effectiveTab==='dashboard'&&<ModernDashboard events={events} projects={projects} skills={skills} health={health} onTest={testAnalytics}/>} 
   {effectiveTab==='content'&&<ContentPanel session={session}/>} 
   {effectiveTab==='projects'&&<ProjectPanel session={session}/>} 
