@@ -9,6 +9,7 @@ import SmartAnalytics from './SmartAnalytics';
 import BusinessStudio from './BusinessStudio';
 import PersonalOS from './PersonalOS';
 import SecurityTools from './SecurityTools';
+import ThemeSettingsInline from './ThemeSettingsInline';
 import ContentPanel from './ContentPanel';
 import ProjectPanel from './ProjectPanel';
 import ExperiencePanel from './ExperiencePanel';
@@ -71,6 +72,7 @@ export default function Admin(){
   {effectiveTab==='messages'&&<MessagesPanel onUnreadChange={setUnread}/>} 
   {effectiveTab==='team'&&canManageTeam&&<TeamPanel session={session}/>} 
   {effectiveTab==='settings'&&<div className="settings-grid"><div className="admin-panel asset-card"><div><span className="admin-mark">PROFILE PHOTO</span><h2>Profile image</h2><p>Update the live portfolio profile image.</p></div><img className="asset-preview profile-preview" src={profileUrl} alt="Current profile"/><label className="upload-btn big">Change profile photo<input type="file" accept="image/*" onChange={e=>uploadSiteAsset('profile',e.target.files?.[0]||null)}/></label></div><div className="admin-panel asset-card"><div><span className="admin-mark">RESUME</span><h2>Resume PDF</h2><p>Replace the live portfolio resume.</p></div><a href={resumeUrl} target="_blank" className="asset-link">Open current resume ↗</a><label className="upload-btn big">Replace resume PDF<input type="file" accept="application/pdf" onChange={e=>uploadSiteAsset('resume',e.target.files?.[0]||null)}/></label></div></div>}
+  {effectiveTab==='settings'&&<ThemeSettingsInline/>}
   </section><TeamMessenger session={session}/></main>
 }
 function Metric({label,value}:{label:string,value:number}){return <div className="metric"><small>{label}</small><strong>{value}</strong></div>}
