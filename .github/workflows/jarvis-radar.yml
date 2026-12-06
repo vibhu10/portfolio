@@ -1,0 +1,32 @@
+name: JARVIS opportunity radar
+on:
+  schedule:
+    - cron: '17 3 * * *'
+    - cron: '17 15 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: jarvis-radar
+  cancel-in-progress: false
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/main' && vars.JARVIS_RADAR_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Run bounded discovery scan
+        env:
+          URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          ANON: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          SCAN: ${{ secrets.JARVIS_SCAN_SECRET }}
+        run: |
+          test -n "$URL" && test -n "$ANON" && test -n "$SCAN"
+          curl --silent --show-error --fail --max-time 90 \
+            --output /dev/null \
+            -X POST "$URL/functions/v1/jarvis" \
+            -H "Authorization: Bearer $ANON" \
+            -H "apikey: $ANON" \
+            -H "x-jarvis-scan-secret: $SCAN" \
+            -H "Content-Type: application/json" \
+            --data '{"mode":"scheduled_scan"}'
