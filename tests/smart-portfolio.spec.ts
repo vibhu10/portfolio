@@ -49,7 +49,7 @@ test('V7 grouped skills, career details and persistent light mode',async({page},
   await page.getByRole('button',{name:'Toggle light mode'}).click();
   await expect(page.locator('html')).toHaveAttribute('data-appearance','light');
   await page.reload();await expect(page.locator('html')).toHaveAttribute('data-appearance','light');
-  await expect(page.locator('.v6-public')).toHaveCSS('background-color','rgb(244, 245, 251)');
+  await expect(page.locator('.premium-site')).toHaveCSS('background-color','rgb(244, 245, 251)');
   await page.screenshot({path:testInfo.outputPath('home-light-'+width+'.png'),fullPage:true,animations:'disabled'});
   await page.getByRole('button',{name:'Toggle light mode'}).click();
  }
