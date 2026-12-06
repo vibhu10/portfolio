@@ -63,3 +63,11 @@ create policy "team read analytics" on public.visitor_events for select to authe
 create policy "owner delete analytics" on public.visitor_events for delete to authenticated using (lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com');
 create index if not exists portfolio_leads_owner_stage on public.portfolio_leads(owner_id,stage);
 create index if not exists portfolio_revisions_recent on public.portfolio_revisions(created_at desc);
+
+-- Protect actual files as well as project metadata; keep existing access-request avatar intake.
+drop policy if exists "authenticated upload portfolio assets" on storage.objects;
+drop policy if exists "authenticated update portfolio assets" on storage.objects;
+drop policy if exists "authenticated delete portfolio assets" on storage.objects;
+create policy "team upload portfolio assets" on storage.objects for insert to authenticated with check (bucket_id='portfolio' and (lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com' or exists(select 1 from public.profiles p where p.user_id=(select auth.uid()) and p.status='active' and p.permissions->>'upload_files'='true')));
+create policy "team update portfolio assets" on storage.objects for update to authenticated using (bucket_id='portfolio' and (lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com' or exists(select 1 from public.profiles p where p.user_id=(select auth.uid()) and p.status='active' and p.permissions->>'upload_files'='true'))) with check (bucket_id='portfolio' and (lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com' or exists(select 1 from public.profiles p where p.user_id=(select auth.uid()) and p.status='active' and p.permissions->>'upload_files'='true')));
+create policy "owner delete portfolio assets" on storage.objects for delete to authenticated using (bucket_id='portfolio' and lower((select auth.jwt()->>'email'))='kumar.vibhu.id@gmail.com');
