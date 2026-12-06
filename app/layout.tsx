@@ -1,3 +1,4 @@
+import AppearanceToggle from './AppearanceToggle';
 import type { Metadata } from 'next';
 import './globals.css';
 import './reference.css';
@@ -7,6 +8,7 @@ import './final-fixes.css';
 import './latest-upgrades.css';
 import './image-fixes.css';
 import './design-v5.css';
+import './design-v6.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://vibhu10.github.io/portfolio/'),
@@ -17,4 +19,4 @@ export const metadata: Metadata = {
   keywords: ['Kumar Vibhu','Full-Stack Developer','React Developer','Next.js Developer','Node.js Developer','MERN Developer'],
 };
 
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}<AppearanceToggle/></body></html>}

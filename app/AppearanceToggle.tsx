@@ -1,0 +1,3 @@
+'use client';
+import {useEffect,useState} from 'react';
+export default function AppearanceToggle(){const [light,setLight]=useState(false);useEffect(()=>{const value=localStorage.getItem('portfolio-appearance')==='light';setLight(value);document.documentElement.dataset.appearance=value?'light':'dark'},[]);return <button className="v6-theme-toggle" aria-label="Toggle light mode" aria-pressed={light} onClick={()=>{const next=!light;setLight(next);document.documentElement.dataset.appearance=next?'light':'dark';localStorage.setItem('portfolio-appearance',next?'light':'dark')}}>{light?'☾ Dark':'☀ Light'}</button>}
