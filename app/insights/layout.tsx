@@ -1,0 +1,1 @@
+import type {Metadata} from 'next';export const metadata:Metadata={title:'Technical insights & testimonials · Kumar Vibhu',description:'Published engineering articles and client testimonials.'};export default function InsightsLayout({children}:{children:React.ReactNode}){return children}
