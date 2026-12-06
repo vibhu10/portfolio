@@ -5,10 +5,10 @@ for(const [k,v] of Object.entries(config))Deno.env.set(k,v);
 const {handleRequest}=await import('./index.ts');
 const original=globalThis.fetch;
 let calls:{url:string;method:string;body:any}[]=[];
-let notes='private test note',limit=true,conflict=false,providerFailure=false;
+let notes='private test note',limit=true,conflict=false,providerFailure=false,transportTimeout=false;
 const response=(v:any,status=200)=>new Response(JSON.stringify(v),{status,headers:{'Content-Type':'application/json'}});
 function mock(){
- Deno.env.delete('GEMINI_API_KEY');Deno.env.delete('GOOGLE_API_KEY');calls=[];notes='private test note';limit=true;conflict=false;providerFailure=false;
+ Deno.env.delete('GEMINI_API_KEY');Deno.env.delete('GOOGLE_API_KEY');calls=[];notes='private test note';limit=true;conflict=false;providerFailure=false;transportTimeout=false;
  globalThis.fetch=(async(input:any,init?:RequestInit)=>{
   const url=String(input),method=init?.method||'GET';let body:any=null;try{body=JSON.parse(String(init?.body||'null'))}catch{}
   calls.push({url,method,body});
@@ -20,6 +20,7 @@ function mock(){
   if(url.includes('/skills')||url.includes('/experiences'))return response([]);
   if(url.includes('generativelanguage.googleapis.com')){
    assertEquals(new Headers(init?.headers).get('x-goog-api-key'),'gemini-test');
+   if(transportTimeout)throw new DOMException('timeout','TimeoutError');
    if(providerFailure)return response({},429);
    const packet={candidates:[{content:{parts:[{text:'Hidden reasoning',thought:true},{text:'Gemini answer'}]},finishReason:'STOP'}]};
    if(url.includes('streamGenerateContent'))return new Response('data: '+JSON.stringify(packet)+'\n\n',{headers:{'Content-Type':'text/event-stream'}});
@@ -93,5 +94,6 @@ test('Gemini key selects Gemini; public data and conversation roles are isolated
  assert(!JSON.stringify(p.body).includes('private test note'));assertEquals(p.body.contents.map((m:any)=>m.role),['user','model','user']);assert(!calls.some(c=>c.url.includes('/v1/responses')));
  const streamed=await run({message:'Hello',stream:true});const value=await streamed.text();assert(value.includes('Gemini answer'));assert(value.includes('response.completed'));assert(!value.includes('Hidden reasoning'));
  providerFailure=true;assertEquals((await run({message:'Hello'})).status,502);
+ providerFailure=false;transportTimeout=true;assertEquals((await run({message:'Hello'})).status,504);
  }finally{Deno.env.delete('GEMINI_API_KEY')}
 });
