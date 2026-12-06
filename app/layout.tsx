@@ -1,3 +1,4 @@
+import AppearanceToggle from './AppearanceToggle';
 import type { Metadata } from 'next';
 import './globals.css';
 import './reference.css';
@@ -18,4 +19,4 @@ export const metadata: Metadata = {
   keywords: ['Kumar Vibhu','Full-Stack Developer','React Developer','Next.js Developer','Node.js Developer','MERN Developer'],
 };
 
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}<AppearanceToggle/></body></html>}
