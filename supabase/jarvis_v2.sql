@@ -30,4 +30,12 @@ begin
 end $$;
 revoke all on function public.jarvis_take_quota(text,integer) from public,anon,authenticated;
 grant execute on function public.jarvis_take_quota(text,integer) to service_role;
+create table if not exists public.jarvis_scan (
+ id integer primary key check(id=1),
+ opportunities jsonb not null default '[]'::jsonb,
+ updated_at timestamptz not null default now()
+);
+alter table public.jarvis_scan enable row level security;
+revoke all on public.jarvis_scan from public,anon,authenticated;
+grant select,insert,update,delete on public.jarvis_scan to service_role;
 commit;
