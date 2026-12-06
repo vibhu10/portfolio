@@ -23,3 +23,5 @@ jobs:
         with:
           deno-version: v2.x
       - run: deno check supabase/functions/jarvis/index.ts
+
+      - run: deno test --allow-env supabase/functions/jarvis/index_test.ts
