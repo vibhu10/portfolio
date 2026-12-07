@@ -22,6 +22,7 @@
     "@types/node": "^20.14.11",
     "@playwright/test": "1.56.1",
     "@iconify-json/logos": "^1.2.0",
-    "@iconify-json/simple-icons": "^1.2.0"
+    "@iconify-json/simple-icons": "^1.2.0",
+    "fflate": "0.8.2"
   }
 }
