@@ -1,6 +1,16 @@
-import {readdirSync,writeFileSync} from 'node:fs';
+import {readdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
+import {unzipSync} from 'fflate';
 const ids=['jarvis','outreach','resume','radar','model-lab','voice','fitness','expense','study'];
 const dir='public/showcases';
+const archive='assets/showcase-gallery-pack.zip';
+if(existsSync(archive)){
+ const entries=unzipSync(readFileSync(archive));
+ for(const [name,bytes] of Object.entries(entries)){
+  if(!/^(jarvis|outreach)-(0[1-5])-[a-z0-9-]+\.webp$/.test(name))continue;
+  if(bytes.length>2_000_000||String.fromCharCode(...bytes.subarray(0,4))!=='RIFF'||String.fromCharCode(...bytes.subarray(8,12))!=='WEBP')throw Error('Invalid WebP: '+name);
+  writeFileSync(dir+'/'+name,bytes);
+ }
+}
 const files=readdirSync(dir,{withFileTypes:true}).filter(x=>x.isFile()).map(x=>x.name);
 const galleries={};
 for(const id of ids){
