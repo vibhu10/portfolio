@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "prebuild": "node scripts/build-skill-logos.mjs",
-    "predev": "node scripts/build-skill-logos.mjs"
+    "prebuild": "node scripts/build-skill-logos.mjs && node scripts/build-showcase-galleries.mjs",
+    "predev": "node scripts/build-skill-logos.mjs && node scripts/build-showcase-galleries.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.0",
@@ -22,6 +22,7 @@
     "@types/node": "^20.14.11",
     "@playwright/test": "1.56.1",
     "@iconify-json/logos": "^1.2.0",
-    "@iconify-json/simple-icons": "^1.2.0"
+    "@iconify-json/simple-icons": "^1.2.0",
+    "fflate": "0.8.2"
   }
 }
