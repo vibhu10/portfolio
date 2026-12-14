@@ -1,4 +1,4 @@
-export type ProjectRecord={id?:string;name:string;category?:string;summary:string;impact?:string;role?:string[];tech?:string[];screenshots?:string[];project_status?:string;showcase?:boolean;featured?:boolean;live_url?:string;github_url?:string};
+export type ProjectRecord={id?:string;name:string;category?:string;summary:string;impact?:string;role?:string[];tech?:string[];screenshots?:string[];project_status?:string;showcase?:boolean;featured?:boolean;live_url?:string;github_url?:string;challenge?:string;architecture?:string;development_history?:string[]};
 export const statusLabel=(s?:string)=>s==='concept'?'Design concept':s==='in_development'?'In development':'Implemented';
 export const imageLabel=(url:string)=>/preview|\/showcases\//i.test(url)?'Design preview':/simulator/i.test(url)?'Simulator screenshot':'Project screenshot';
 export const safeLink=(s?:string)=>s&&(/^https?:\/\//i.test(s)||/^\/portfolio\/(?!\/)/.test(s))?s:undefined;
