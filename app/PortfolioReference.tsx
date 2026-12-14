@@ -6,9 +6,9 @@ import {evidenceSkills} from '../lib/ai-showcases';
 import {careerMonths,experienceLabel,sortCareer} from '../lib/career';
 import {supabase,isSupabaseConfigured} from '../lib/supabase';
 
-type CmsProject={id?:string;name:string;category:string;summary:string;impact:string;role:string[];tech:string[];screenshots?:string[];live_url?:string;github_url?:string;featured?:boolean;visible?:boolean;sort_order?:number;project_status?:string;showcase?:boolean;featured?:boolean};
+type CmsProject={id?:string;name:string;category:string;summary:string;impact:string;role:string[];tech:string[];screenshots?:string[];live_url?:string;github_url?:string;featured?:boolean;visible?:boolean;sort_order?:number;project_status?:string;showcase?:boolean};
 type CmsSkill={id?:string;category:string;name:string;sort_order?:number;visible?:boolean};
-type Project={name:string;type:string;desc:string;purpose:string;impact:string;tech:string[];built:string[];screenshots?:string[];live?:string;github?:string;status?:string;showcase?:boolean};
+type Project={name:string;type:string;desc:string;purpose:string;impact:string;tech:string[];built:string[];screenshots?:string[];live?:string;github?:string;status?:string;showcase?:boolean;featured?:boolean};
 type Experience={id?:string;title:string;company:string;location:string;start_date:string;end_date:string;description:string;skills:string[];visible?:boolean;sort_order?:number};
 type SiteContent={display_name:string;short_name:string;headline:string;hero_text:string;role_title:string;location:string;email:string;phone:string;github_url:string;linkedin_url:string;portfolio_url:string;about_one:string;about_two:string;contact_heading:string;contact_text:string;experience_years:string;footer_text:string};
 const BASE='/portfolio';
