@@ -1,0 +1,9 @@
+'use client';
+import {useState} from 'react';
+import dictionary from '../lib/skill-logos.json';
+import {neutralSymbols} from '../lib/technologyCatalog';
+const icons=dictionary as Record<string,{key:string;brand:string;mono:string}>;
+export function technologyKey(name:string){return name.toLowerCase().trim().replace(/[^a-z0-9]/g,'')}
+function Symbol({kind}:{kind:string}){return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{kind==='database'?<><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></>:kind==='lock'?<><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></>:kind==='search'?<><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></>:kind==='scan'?<><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M3 12h18"/></>:kind==='spark'?<path d="m12 2 2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2Z"/>:kind==='workflow'?<><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/><path d="M5 9v9h11M12 6h7v9"/></>:kind==='layout'?<><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 8v12"/></>:kind==='check'?<><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></>:<><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></>}</svg>}
+export default function TechIcon({name}:{name:string}){const k=technologyKey(name),entry=icons[k],src=entry?'/portfolio/skill-logos/'+entry.key+'.svg':'',[failed,setFailed]=useState('');const fallback=neutralSymbols[k]||'code';return <span className="tech-icon" aria-hidden="true">{src&&failed!==src?<img src={src} alt="" loading="lazy" decoding="async" onError={()=>setFailed(src)}/>:<Symbol kind={fallback}/>}</span>}
+export function TechTag({name}:{name:string}){return <span className="tech-tag"><TechIcon name={name}/><span>{name}</span></span>}

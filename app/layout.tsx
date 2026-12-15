@@ -12,6 +12,7 @@ import './design-v6.css';
 import './premium-v7.css';
 import './ai-market.css';
 import './portfolio-v8.css';
+import './portfolio-v9.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://vibhu10.github.io/portfolio/'),

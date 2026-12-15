@@ -478,5 +478,710 @@
     "key": "mcp",
     "brand": "model-context-protocol",
     "mono": "modelcontextprotocol"
+  },
+  "swift": {
+    "key": "swift",
+    "brand": "swift",
+    "mono": "swift"
+  },
+  "swiftui": {
+    "key": "swift",
+    "brand": "swift",
+    "mono": "swift"
+  },
+  "apple": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "ios": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "ios17": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "applevision": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "avfoundation": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "visionkit": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "healthkit": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "speech": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "avspeechsynthesizer": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "cryptokit": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "keychain": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "xcode": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "coreml": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "storekit": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "swiftdata": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "appleintelligence": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "macos": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "applesdk": {
+    "key": "apple",
+    "brand": "apple",
+    "mono": "apple"
+  },
+  "android": {
+    "key": "android",
+    "brand": "android-icon",
+    "mono": "android"
+  },
+  "androidsdk": {
+    "key": "android",
+    "brand": "android-icon",
+    "mono": "android"
+  },
+  "kotlin": {
+    "key": "kotlin",
+    "brand": "kotlin-icon",
+    "mono": "kotlin"
+  },
+  "jetpackcompose": {
+    "key": "kotlin",
+    "brand": "kotlin-icon",
+    "mono": "kotlin"
+  },
+  "sqlite": {
+    "key": "sqlite",
+    "brand": "sqlite",
+    "mono": "sqlite"
+  },
+  "openfoodfacts": {
+    "key": "openfoodfacts",
+    "brand": "openfoodfacts",
+    "mono": "openfoodfacts"
+  },
+  "openfoodfactsapi": {
+    "key": "openfoodfacts",
+    "brand": "openfoodfacts",
+    "mono": "openfoodfacts"
+  },
+  "vscode": {
+    "key": "vscode",
+    "brand": "visual-studio-code",
+    "mono": "visualstudiocode"
+  },
+  "visualstudiocode": {
+    "key": "vscode",
+    "brand": "visual-studio-code",
+    "mono": "visualstudiocode"
+  },
+  "npm": {
+    "key": "npm",
+    "brand": "npm-icon",
+    "mono": "npm"
+  },
+  "yarn": {
+    "key": "yarn",
+    "brand": "yarn",
+    "mono": "yarn"
+  },
+  "pnpm": {
+    "key": "pnpm",
+    "brand": "pnpm",
+    "mono": "pnpm"
+  },
+  "bun": {
+    "key": "bun",
+    "brand": "bun",
+    "mono": "bun"
+  },
+  "webpack": {
+    "key": "webpack",
+    "brand": "webpack",
+    "mono": "webpack"
+  },
+  "babel": {
+    "key": "babel",
+    "brand": "babel",
+    "mono": "babel"
+  },
+  "notion": {
+    "key": "notion",
+    "brand": "notion-icon",
+    "mono": "notion"
+  },
+  "jira": {
+    "key": "jira",
+    "brand": "jira",
+    "mono": "jira"
+  },
+  "trello": {
+    "key": "trello",
+    "brand": "trello",
+    "mono": "trello"
+  },
+  "slack": {
+    "key": "slack",
+    "brand": "slack-icon",
+    "mono": "slack"
+  },
+  "gitlab": {
+    "key": "gitlab",
+    "brand": "gitlab",
+    "mono": "gitlab"
+  },
+  "bitbucket": {
+    "key": "bitbucket",
+    "brand": "bitbucket",
+    "mono": "bitbucket"
+  },
+  "insomnia": {
+    "key": "insomnia",
+    "brand": "insomnia",
+    "mono": "insomnia"
+  },
+  "jest": {
+    "key": "jest",
+    "brand": "jest",
+    "mono": "jest"
+  },
+  "vitest": {
+    "key": "vitest",
+    "brand": "vitest",
+    "mono": "vitest"
+  },
+  "cypress": {
+    "key": "cypress",
+    "brand": "cypress-icon",
+    "mono": "cypress"
+  },
+  "pytest": {
+    "key": "pytest",
+    "brand": "pytest",
+    "mono": "pytest"
+  },
+  "swagger": {
+    "key": "swagger",
+    "brand": "swagger",
+    "mono": "swagger"
+  },
+  "openapi": {
+    "key": "swagger",
+    "brand": "swagger",
+    "mono": "swagger"
+  },
+  "prisma": {
+    "key": "prisma",
+    "brand": "prisma",
+    "mono": "prisma"
+  },
+  "drizzle": {
+    "key": "drizzle",
+    "brand": "drizzle-orm",
+    "mono": "drizzle"
+  },
+  "drizzleorm": {
+    "key": "drizzle",
+    "brand": "drizzle-orm",
+    "mono": "drizzle"
+  },
+  "zod": {
+    "key": "zod",
+    "brand": "zod",
+    "mono": "zod"
+  },
+  "trpc": {
+    "key": "trpc",
+    "brand": "trpc",
+    "mono": "trpc"
+  },
+  "go": {
+    "key": "go",
+    "brand": "go",
+    "mono": "go"
+  },
+  "golang": {
+    "key": "go",
+    "brand": "go",
+    "mono": "go"
+  },
+  "rust": {
+    "key": "rust",
+    "brand": "rust",
+    "mono": "rust"
+  },
+  "dotnet": {
+    "key": "dotnet",
+    "brand": "dotnet",
+    "mono": "dotnet"
+  },
+  "net": {
+    "key": "dotnet",
+    "brand": "dotnet",
+    "mono": "dotnet"
+  },
+  "aspnetcore": {
+    "key": "dotnet",
+    "brand": "dotnet",
+    "mono": "dotnet"
+  },
+  "c": {
+    "key": "dotnet",
+    "brand": "dotnet",
+    "mono": "dotnet"
+  },
+  "java": {
+    "key": "java",
+    "brand": "java",
+    "mono": "openjdk"
+  },
+  "spring": {
+    "key": "spring",
+    "brand": "spring-icon",
+    "mono": "spring"
+  },
+  "springboot": {
+    "key": "spring",
+    "brand": "spring-icon",
+    "mono": "spring"
+  },
+  "django": {
+    "key": "django",
+    "brand": "django-icon",
+    "mono": "django"
+  },
+  "flask": {
+    "key": "flask",
+    "brand": "flask",
+    "mono": "flask"
+  },
+  "laravel": {
+    "key": "laravel",
+    "brand": "laravel",
+    "mono": "laravel"
+  },
+  "php": {
+    "key": "php",
+    "brand": "php",
+    "mono": "php"
+  },
+  "vue": {
+    "key": "vue",
+    "brand": "vue",
+    "mono": "vuedotjs"
+  },
+  "vuejs": {
+    "key": "vue",
+    "brand": "vue",
+    "mono": "vuedotjs"
+  },
+  "nuxt": {
+    "key": "nuxt",
+    "brand": "nuxt-icon",
+    "mono": "nuxt"
+  },
+  "nuxtjs": {
+    "key": "nuxt",
+    "brand": "nuxt-icon",
+    "mono": "nuxt"
+  },
+  "svelte": {
+    "key": "svelte",
+    "brand": "svelte-icon",
+    "mono": "svelte"
+  },
+  "sveltekit": {
+    "key": "svelte",
+    "brand": "svelte-icon",
+    "mono": "svelte"
+  },
+  "astro": {
+    "key": "astro",
+    "brand": "astro-icon",
+    "mono": "astro"
+  },
+  "angular": {
+    "key": "angular",
+    "brand": "angular-icon",
+    "mono": "angular"
+  },
+  "remix": {
+    "key": "remix",
+    "brand": "remix-icon",
+    "mono": "remix"
+  },
+  "tanstack": {
+    "key": "tanstack",
+    "brand": "tanstack",
+    "mono": "tanstack"
+  },
+  "tanstackquery": {
+    "key": "tanstack",
+    "brand": "tanstack",
+    "mono": "tanstack"
+  },
+  "capacitor": {
+    "key": "capacitor",
+    "brand": "capacitorjs-icon",
+    "mono": "capacitor"
+  },
+  "ionic": {
+    "key": "ionic",
+    "brand": "ionic-icon",
+    "mono": "ionic"
+  },
+  "pwa": {
+    "key": "pwa",
+    "brand": "pwa",
+    "mono": "pwa"
+  },
+  "progressivewebapps": {
+    "key": "pwa",
+    "brand": "pwa",
+    "mono": "pwa"
+  },
+  "opencv": {
+    "key": "opencv",
+    "brand": "opencv",
+    "mono": "opencv"
+  },
+  "onnx": {
+    "key": "onnx",
+    "brand": "onnx",
+    "mono": "onnx"
+  },
+  "onnxruntime": {
+    "key": "onnx",
+    "brand": "onnx",
+    "mono": "onnx"
+  },
+  "jupyter": {
+    "key": "jupyter",
+    "brand": "jupyter",
+    "mono": "jupyter"
+  },
+  "streamlit": {
+    "key": "streamlit",
+    "brand": "streamlit",
+    "mono": "streamlit"
+  },
+  "gradio": {
+    "key": "gradio",
+    "brand": "gradio",
+    "mono": "gradio"
+  },
+  "llamaindex": {
+    "key": "llamaindex",
+    "brand": "llamaindex",
+    "mono": "llamaindex"
+  },
+  "mistral": {
+    "key": "mistral",
+    "brand": "mistral-ai-icon",
+    "mono": "mistralai"
+  },
+  "mistralai": {
+    "key": "mistral",
+    "brand": "mistral-ai-icon",
+    "mono": "mistralai"
+  },
+  "deepseek": {
+    "key": "deepseek",
+    "brand": "deepseek-icon",
+    "mono": "deepseek"
+  },
+  "groq": {
+    "key": "groq",
+    "brand": "groq",
+    "mono": "groq"
+  },
+  "langfuse": {
+    "key": "langfuse",
+    "brand": "langfuse-icon",
+    "mono": "langfuse"
+  },
+  "opentelemetry": {
+    "key": "opentelemetry",
+    "brand": "opentelemetry",
+    "mono": "opentelemetry"
+  },
+  "prometheus": {
+    "key": "prometheus",
+    "brand": "prometheus",
+    "mono": "prometheus"
+  },
+  "grafana": {
+    "key": "grafana",
+    "brand": "grafana",
+    "mono": "grafana"
+  },
+  "terraform": {
+    "key": "terraform",
+    "brand": "terraform-icon",
+    "mono": "terraform"
+  },
+  "pulumi": {
+    "key": "pulumi",
+    "brand": "pulumi-icon",
+    "mono": "pulumi"
+  },
+  "ansible": {
+    "key": "ansible",
+    "brand": "ansible",
+    "mono": "ansible"
+  },
+  "argocd": {
+    "key": "argocd",
+    "brand": "argo-icon",
+    "mono": "argo"
+  },
+  "helm": {
+    "key": "helm",
+    "brand": "helm",
+    "mono": "helm"
+  },
+  "kafka": {
+    "key": "kafka",
+    "brand": "kafka-icon",
+    "mono": "apachekafka"
+  },
+  "apachekafka": {
+    "key": "kafka",
+    "brand": "kafka-icon",
+    "mono": "apachekafka"
+  },
+  "rabbitmq": {
+    "key": "rabbitmq",
+    "brand": "rabbitmq-icon",
+    "mono": "rabbitmq"
+  },
+  "temporal": {
+    "key": "temporal",
+    "brand": "temporal-icon",
+    "mono": "temporal"
+  },
+  "celery": {
+    "key": "celery",
+    "brand": "celery",
+    "mono": "celery"
+  },
+  "airflow": {
+    "key": "airflow",
+    "brand": "airflow-icon",
+    "mono": "apacheairflow"
+  },
+  "apacheairflow": {
+    "key": "airflow",
+    "brand": "airflow-icon",
+    "mono": "apacheairflow"
+  },
+  "clickhouse": {
+    "key": "clickhouse",
+    "brand": "clickhouse",
+    "mono": "clickhouse"
+  },
+  "elasticsearch": {
+    "key": "elasticsearch",
+    "brand": "elasticsearch",
+    "mono": "elasticsearch"
+  },
+  "duckdb": {
+    "key": "duckdb",
+    "brand": "duckdb",
+    "mono": "duckdb"
+  },
+  "snowflake": {
+    "key": "snowflake",
+    "brand": "snowflake-icon",
+    "mono": "snowflake"
+  },
+  "neon": {
+    "key": "neon",
+    "brand": "neon-icon",
+    "mono": "neon"
+  },
+  "upstash": {
+    "key": "upstash",
+    "brand": "upstash-icon",
+    "mono": "upstash"
+  },
+  "chroma": {
+    "key": "chroma",
+    "brand": "chroma",
+    "mono": "chroma"
+  },
+  "chromadb": {
+    "key": "chroma",
+    "brand": "chroma",
+    "mono": "chroma"
+  },
+  "milvus": {
+    "key": "milvus",
+    "brand": "milvus",
+    "mono": "milvus"
+  },
+  "pgvector": {
+    "key": "pgvector",
+    "brand": "postgresql",
+    "mono": "postgresql"
+  },
+  "vercelai": {
+    "key": "vercelai",
+    "brand": "vercel-icon",
+    "mono": "vercel"
+  },
+  "vercelaisdk": {
+    "key": "vercelai",
+    "brand": "vercel-icon",
+    "mono": "vercel"
+  },
+  "aisdk": {
+    "key": "vercelai",
+    "brand": "vercel-icon",
+    "mono": "vercel"
+  },
+  "cursor": {
+    "key": "cursor",
+    "brand": "cursor",
+    "mono": "cursor"
+  },
+  "githubcopilot": {
+    "key": "githubcopilot",
+    "brand": "github-copilot",
+    "mono": "githubcopilot"
+  },
+  "codex": {
+    "key": "codex",
+    "brand": "openai-icon",
+    "mono": "openai"
+  },
+  "openaicodex": {
+    "key": "codex",
+    "brand": "openai-icon",
+    "mono": "openai"
+  },
+  "codexcli": {
+    "key": "codex",
+    "brand": "openai-icon",
+    "mono": "openai"
+  },
+  "claudecode": {
+    "key": "claudecode",
+    "brand": "claude-icon",
+    "mono": "claude"
+  },
+  "huggingfacetransformers": {
+    "key": "huggingface",
+    "brand": "hugging-face-icon",
+    "mono": "huggingface"
+  },
+  "netlify": {
+    "key": "netlify",
+    "brand": "netlify-icon",
+    "mono": "netlify"
+  },
+  "railway": {
+    "key": "railway",
+    "brand": "railway",
+    "mono": "railway"
+  },
+  "render": {
+    "key": "render",
+    "brand": "render",
+    "mono": "render"
+  },
+  "twilio": {
+    "key": "twilio",
+    "brand": "twilio-icon",
+    "mono": "twilio"
+  },
+  "resend": {
+    "key": "resend",
+    "brand": "resend-icon",
+    "mono": "resend"
+  },
+  "razorpay": {
+    "key": "razorpay",
+    "brand": "razorpay",
+    "mono": "razorpay"
+  },
+  "paypal": {
+    "key": "paypal",
+    "brand": "paypal",
+    "mono": "paypal"
+  },
+  "mapbox": {
+    "key": "mapbox",
+    "brand": "mapbox-icon",
+    "mono": "mapbox"
+  },
+  "googlemaps": {
+    "key": "googlemaps",
+    "brand": "google-maps",
+    "mono": "googlemaps"
+  },
+  "googlemapsapi": {
+    "key": "googlemaps",
+    "brand": "google-maps",
+    "mono": "googlemaps"
+  },
+  "websocket": {
+    "key": "websocket",
+    "brand": "websocket",
+    "mono": "websocket"
+  },
+  "websockets": {
+    "key": "websocket",
+    "brand": "websocket",
+    "mono": "websocket"
   }
 }

@@ -7,7 +7,7 @@ export type ThemePalette={background:string;panel:string;accent:string;accent2:s
 export type ThemeConfig={portfolio:ThemePalette;admin:ThemePalette};
 
 export const defaultTheme:ThemeConfig={
- portfolio:{background:'#0b0e14',panel:'#141923',accent:'#b9c7ff',accent2:'#83dbd1',text:'#f4f5fa',muted:'#a5aebd',line:'#2b3342'},
+ portfolio:{background:'#101a19',panel:'#182724',accent:'#93d6b9',accent2:'#e7bf84',text:'#f4f5ec',muted:'#b8c8c1',line:'#344b45'},
  admin:{background:'#0b0e14',panel:'#141923',accent:'#b9c7ff',accent2:'#83dbd1',text:'#f4f5fa',muted:'#a5aebd',line:'#2b3342'}
 };
 
